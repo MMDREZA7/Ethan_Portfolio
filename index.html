@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
   <head>
     <meta charset="utf-8" />
     <meta
@@ -18,6 +18,39 @@
     <meta name="author" content="Ethan" />
     <meta name="author" content="Devcrud" />
 
+    <!-- =====================================================================
+         CENTRAL FONT CONFIGURATION (Edit font file URLs / names in ONE place)
+         ===================================================================== -->
+    <style id="central-font-config">
+      :root {
+        /* آدرس فایل فونت سفارشی را اینجا قرار بده (مثلاً ./assets/fonts/CustomFont.woff2) */
+        --custom-font-url: url("./assets/fonts/custom-font.woff2");
+        --custom-font-format: "woff2";
+
+        /* فونت‌های فعال کل برنامه */
+        --app-font-en:
+          "CustomAppFont", system-ui, -apple-system, "Segoe UI", Roboto,
+          sans-serif;
+        --app-font-fa: "CustomAppFont", "Vazirmatn", Tahoma, sans-serif;
+      }
+
+      @font-face {
+        font-family: "CustomAppFont";
+        src: var(--custom-font-url) format(var(--custom-font-format));
+        font-weight: 100 900;
+        font-style: normal;
+        font-display: swap;
+      }
+    </style>
+
+    <!-- Fallback Persian Font (Vazirmatn) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
     <!-- font icons -->
     <link
       rel="stylesheet"
@@ -32,8 +65,238 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
     />
 
-    <!-- Custom Styles for Resume Viewer & Portfolio Cards -->
+    <!-- Custom Styles for Floating Controls, RTL Support, Resume Viewer & Portfolio Cards -->
     <style>
+      /* Apply Central Font Across Entire App */
+      body,
+      button,
+      input,
+      textarea,
+      select,
+      .btn,
+      .card,
+      .navbar,
+      .modal {
+        font-family: var(--app-font-en);
+      }
+
+      html[lang="fa"] body,
+      html[lang="fa"] h1,
+      html[lang="fa"] h2,
+      html[lang="fa"] h3,
+      html[lang="fa"] h4,
+      html[lang="fa"] h5,
+      html[lang="fa"] h6,
+      html[lang="fa"] p,
+      html[lang="fa"] a,
+      html[lang="fa"] span,
+      html[lang="fa"] li,
+      html[lang="fa"] button,
+      html[lang="fa"] input,
+      html[lang="fa"] textarea,
+      html[lang="fa"] select,
+      html[lang="fa"] .btn,
+      html[lang="fa"] .card,
+      html[lang="fa"] .navbar,
+      html[lang="fa"] .modal {
+        font-family: var(--app-font-fa) !important;
+      }
+
+      /* Slightly smaller ETHAN hero title when Persian is active */
+      html[lang="fa"] .header .header-content .header-title {
+        font-size: calc(28px + 2.4vw);
+      }
+
+      @media (max-width: 576px) {
+        html[lang="fa"] .header .header-content .header-title {
+          font-size: 2rem;
+        }
+      }
+
+      /* Brand Profile Image: shrink smoothly when stuck/affixed to top bar */
+      .navbar .brand-img {
+        transition:
+          width 0.25s ease,
+          height 0.25s ease,
+          transform 0.25s ease;
+      }
+
+      .navbar.affix .brand-img,
+      .navbar.is-affixed .brand-img {
+        width: 54px !important;
+        height: 54px !important;
+        object-fit: cover;
+      }
+
+      /* Fixed Floating Top Bar Controls (Always Visible) */
+      .fixed-top-controls {
+        position: fixed;
+        top: 14px;
+        right: 18px;
+        z-index: 1060;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        padding: 6px 10px;
+        border-radius: 999px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        transition: all 0.25s ease;
+      }
+
+      html[dir="rtl"] .fixed-top-controls {
+        right: auto;
+        left: 18px;
+      }
+
+      body.dark-mode .fixed-top-controls {
+        background: rgba(21, 27, 36, 0.9);
+        border-color: rgba(255, 255, 255, 0.14);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      }
+
+      .top-control-btn {
+        border-radius: 999px;
+        padding: 6px 13px;
+        font-size: 0.82rem;
+        font-weight: 600;
+        line-height: 1.2;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        cursor: pointer;
+        border: 1px solid rgba(0, 0, 0, 0.16);
+        background: #ffffff;
+        color: #212529;
+        transition:
+          background-color 0.2s ease,
+          color 0.2s ease,
+          border-color 0.2s ease,
+          transform 0.15s ease;
+      }
+
+      .top-control-btn:hover {
+        background: #f85c70;
+        border-color: #f85c70;
+        color: #ffffff;
+        transform: translateY(-1px);
+      }
+
+      body.dark-mode .top-control-btn {
+        background: #1d2532;
+        color: #f3f6fb;
+        border-color: rgba(255, 255, 255, 0.18);
+      }
+
+      body.dark-mode .top-control-btn:hover {
+        background: #f85c70;
+        border-color: #f85c70;
+        color: #ffffff;
+      }
+
+      @media (max-width: 991.98px) {
+        .fixed-top-controls {
+          top: 12px;
+          right: 68px;
+        }
+        html[dir="rtl"] .fixed-top-controls {
+          right: auto;
+          left: 68px;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .fixed-top-controls {
+          top: 10px;
+          right: 62px;
+          padding: 4px 7px;
+          gap: 5px;
+        }
+        html[dir="rtl"] .fixed-top-controls {
+          right: auto;
+          left: 62px;
+        }
+        .top-control-btn {
+          padding: 5px 9px;
+          font-size: 0.76rem;
+        }
+      }
+
+      /* RTL & Persian Typography Overrides */
+      html[dir="rtl"] body {
+        text-align: right;
+      }
+
+      html[dir="rtl"] .navbar-nav.mr-auto {
+        margin-right: 0 !important;
+        margin-left: auto !important;
+      }
+
+      html[dir="rtl"] .navbar-nav.ml-auto {
+        margin-left: 0 !important;
+        margin-right: auto !important;
+      }
+
+      html[dir="rtl"] .navbar-toggler.ml-auto {
+        margin-left: 0 !important;
+        margin-right: auto !important;
+      }
+
+      html[dir="rtl"] .mr-1 {
+        margin-right: 0 !important;
+        margin-left: 0.25rem !important;
+      }
+
+      html[dir="rtl"] .mr-2 {
+        margin-right: 0 !important;
+        margin-left: 0.5rem !important;
+      }
+
+      html[dir="rtl"] .ml-1 {
+        margin-left: 0 !important;
+        margin-right: 0.25rem !important;
+      }
+
+      html[dir="rtl"] .pr-1 {
+        padding-right: 0 !important;
+        padding-left: 0.25rem !important;
+      }
+
+      html[dir="rtl"] .pr-2 {
+        padding-right: 0 !important;
+        padding-left: 0.5rem !important;
+      }
+
+      html[dir="rtl"] .ml-auto.mr-3 {
+        margin-left: 1rem !important;
+        margin-right: auto !important;
+      }
+
+      html[dir="rtl"] .project-badge {
+        right: auto;
+        left: 12px;
+      }
+
+      html[dir="rtl"] .social-icons {
+        padding-right: 0;
+      }
+
+      html[dir="rtl"] .info.list-unstyled {
+        padding-right: 0;
+      }
+
+      html[dir="rtl"] .header-content {
+        text-align: right;
+      }
+
+      html[dir="rtl"] .modal-header .close {
+        margin: -1rem auto -1rem -1rem;
+      }
+
+      /* Resume PDF Viewer */
       .resume-pdf-card {
         background: #ffffff;
         border-radius: 16px;
@@ -76,7 +339,7 @@
         background: #f4f5f7;
       }
 
-      /* Portfolio Section */
+      /* Portfolio & Projects Sections */
       .portfolio-filter-btns {
         display: flex;
         flex-wrap: wrap;
@@ -179,7 +442,7 @@
       .project-desc {
         font-size: 0.9rem;
         color: #6c757d;
-        line-height: 1.55;
+        line-height: 1.65;
         margin-bottom: 16px;
         flex: 1;
       }
@@ -193,6 +456,27 @@
         border-top: 1px solid #f1f3f5;
       }
 
+      .synced-project-row {
+        background: #ffffff;
+        border-radius: 12px;
+        padding: 16px 20px;
+        border: 1px solid rgba(0, 0, 0, 0.07);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        transition:
+          transform 0.2s ease,
+          border-color 0.2s ease;
+      }
+
+      .synced-project-row:hover {
+        transform: translateY(-2px);
+        border-color: #f85c70;
+      }
+
       @media (max-width: 768px) {
         .resume-pdf-frame {
           height: 480px;
@@ -204,20 +488,6 @@
       }
 
       /* Dark & Light Theme Readability */
-      .theme-toggle-btn {
-        border-radius: 999px;
-        padding: 6px 12px;
-        font-size: 0.85rem;
-        line-height: 1.2;
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        transition:
-          background-color 0.2s ease,
-          color 0.2s ease,
-          border-color 0.2s ease;
-      }
-
       body.dark-mode {
         background-color: #0e131a;
         color: #e6ecf5;
@@ -261,6 +531,7 @@
       body.dark-mode .contact-info-card,
       body.dark-mode .resume-pdf-card,
       body.dark-mode .project-card,
+      body.dark-mode .synced-project-row,
       body.dark-mode .modal-content {
         background-color: #161c26 !important;
         color: #e6ecf5 !important;
@@ -374,6 +645,34 @@
     </style>
   </head>
   <body data-spy="scroll" data-target="." data-offset="40" id="home">
+    <!-- Persistent Top Bar Controls (Language + Theme) -->
+    <div
+      class="fixed-top-controls"
+      role="region"
+      aria-label="Language and theme controls"
+    >
+      <button
+        type="button"
+        id="langToggle"
+        class="top-control-btn"
+        aria-label="Switch language"
+        title="Switch Language / تغییر زبان"
+      >
+        <i class="fa-solid fa-globe"></i>
+        <span id="langLabel">FA</span>
+      </button>
+      <button
+        type="button"
+        id="darkModeToggle"
+        class="top-control-btn"
+        aria-label="Toggle dark mode"
+        title="Toggle Theme / تغییر تم"
+      >
+        <i class="fa-regular fa-moon" id="darkModeIcon"></i>
+        <span id="darkModeLabel">Dark</span>
+      </button>
+    </div>
+
     <header class="header">
       <div class="container">
         <ul class="social-icons pt-3">
@@ -406,16 +705,19 @@
           </li>
         </ul>
         <div class="header-content">
-          <h4 class="header-subtitle">Hello, I am</h4>
-          <h1 class="header-title">ETHAN</h1>
-          <h6 class="header-mono">Front end Designer | Developer | Graphist</h6>
+          <h4 class="header-subtitle" data-i18n="hero_subtitle">Hello, I am</h4>
+          <h1 class="header-title" data-i18n="hero_title">ETHAN</h1>
+          <h6 class="header-mono" data-i18n="hero_role">
+            Front end Designer | Developer | Graphist
+          </h6>
           <div class="mt-4">
             <a
               href="./assets/MyResume.pdf"
               download="Ethan-Resume.pdf"
               class="btn btn-primary btn-rounded mr-2"
             >
-              <i class="ti-download pr-2"></i>Download Resume
+              <i class="ti-download pr-2"></i
+              ><span data-i18n="btn_download_resume">Download Resume</span>
             </a>
             <button
               type="button"
@@ -423,7 +725,8 @@
               data-toggle="modal"
               data-target="#resumeModal"
             >
-              <i class="ti-eye pr-2"></i>View PDF
+              <i class="ti-eye pr-2"></i
+              ><span data-i18n="btn_view_pdf">View PDF</span>
             </button>
           </div>
         </div>
@@ -453,13 +756,15 @@
         >
           <ul class="navbar-nav mr-auto">
             <li class="nav-item">
-              <a href="#home" class="nav-link">Home</a>
+              <a href="#home" class="nav-link" data-i18n="nav_home">Home</a>
             </li>
             <li class="nav-item">
-              <a href="#about" class="nav-link">About</a>
+              <a href="#about" class="nav-link" data-i18n="nav_about">About</a>
             </li>
             <li class="nav-item">
-              <a href="#resume" class="nav-link">Resume</a>
+              <a href="#resume" class="nav-link" data-i18n="nav_resume"
+                >Resume</a
+              >
             </li>
           </ul>
           <ul class="navbar-nav brand">
@@ -469,33 +774,32 @@
               class="brand-img"
             />
             <li class="brand-txt">
-              <h5 class="brand-title">ETHAN</h5>
-              <div class="brand-subtitle">
+              <h5 class="brand-title" data-i18n="brand_title">ETHAN</h5>
+              <div class="brand-subtitle" data-i18n="brand_subtitle">
                 Web & Application Designer | Developer
               </div>
             </li>
           </ul>
           <ul class="navbar-nav ml-auto align-items-lg-center">
             <li class="nav-item">
-              <a href="#portfolio" class="nav-link">Portfolio</a>
+              <a href="#portfolio" class="nav-link" data-i18n="nav_portfolio"
+                >Portfolio</a
+              >
             </li>
             <li class="nav-item">
-              <a href="#service" class="nav-link">Services</a>
+              <a href="#projects" class="nav-link" data-i18n="nav_projects"
+                >Projects</a
+              >
+            </li>
+            <li class="nav-item">
+              <a href="#service" class="nav-link" data-i18n="nav_services"
+                >Services</a
+              >
             </li>
             <li class="nav-item last-item">
-              <a href="#contact" class="nav-link">Contact</a>
-            </li>
-            <li class="nav-item ml-lg-2 mt-2 mt-lg-0">
-              <button
-                type="button"
-                id="darkModeToggle"
-                class="btn btn-sm btn-outline-dark theme-toggle-btn"
-                aria-label="Toggle dark mode"
-                title="Toggle dark mode"
+              <a href="#contact" class="nav-link" data-i18n="nav_contact"
+                >Contact</a
               >
-                <i class="fa-regular fa-moon" id="darkModeIcon"></i>
-                <span id="darkModeLabel">Dark</span>
-              </button>
             </li>
           </ul>
         </div>
@@ -505,12 +809,14 @@
     <div class="container-fluid">
       <div id="about" class="row about-section">
         <div class="col-lg-4 about-card">
-          <h3 class="font-weight-light">Who am I ?</h3>
+          <h3 class="font-weight-light" data-i18n="about_who_title">
+            Who am I ?
+          </h3>
           <span class="line mb-5"></span>
-          <h5 class="mb-3">
+          <h5 class="mb-3" data-i18n="about_who_heading">
             A Web Designer / Developer Located In Our Lovely Earth
           </h5>
-          <p class="mt-20">
+          <p class="mt-20" data-i18n="about_who_desc">
             Hello, I'm Mohammadreza Heydari, a 21-year-old programmer with a
             strong passion for learning. I love exploring different fields and
             understanding how everything works. My main interests revolve around
@@ -524,7 +830,8 @@
               download="Ethan-Resume.pdf"
               class="btn btn-outline-danger mr-2 mb-2"
             >
-              <i class="ti-download pr-1"></i> Download My CV
+              <i class="ti-download pr-1"></i>
+              <span data-i18n="btn_download_cv">Download My CV</span>
             </a>
             <button
               type="button"
@@ -532,19 +839,35 @@
               data-toggle="modal"
               data-target="#resumeModal"
             >
-              <i class="ti-file pr-1"></i> Preview CV
+              <i class="ti-file pr-1"></i>
+              <span data-i18n="btn_preview_cv">Preview CV</span>
             </button>
           </div>
         </div>
         <div class="col-lg-4 about-card">
-          <h3 class="font-weight-light">Personal Info</h3>
+          <h3 class="font-weight-light" data-i18n="about_info_title">
+            Personal Info
+          </h3>
           <span class="line mb-5"></span>
           <ul class="mt40 info list-unstyled">
-            <li><span>Birthdate</span> : 6/10/2004</li>
-            <li><span>Email</span> : mheidari831003@gmail.com</li>
-            <li><span>Phone</span> : + (98) 992-85-7419</li>
-            <li><span>Telegram</span> : MR_H_DV</li>
-            <li><span>Linkedin</span> : ahtan-h</li>
+            <li>
+              <span data-i18n="info_birthdate_label">Birthdate</span> :
+              <span data-i18n="info_birthdate_val">6/10/2004</span>
+            </li>
+            <li>
+              <span data-i18n="info_email_label">Email</span> :
+              mheidari831003@gmail.com
+            </li>
+            <li>
+              <span data-i18n="info_phone_label">Phone</span> :
+              <span dir="ltr">+ (98) 992-85-7419</span>
+            </li>
+            <li>
+              <span data-i18n="info_telegram_label">Telegram</span> : MR_H_DV
+            </li>
+            <li>
+              <span data-i18n="info_linkedin_label">Linkedin</span> : ahtan-h
+            </li>
           </ul>
           <ul class="social-icons pt-3">
             <li class="social-item">
@@ -562,15 +885,19 @@
           </ul>
         </div>
         <div class="col-lg-4 about-card">
-          <h3 class="font-weight-light">My Expertise</h3>
+          <h3 class="font-weight-light" data-i18n="about_exp_title">
+            My Expertise
+          </h3>
           <span class="line mb-5"></span>
           <div class="row">
             <div class="col-1 text-danger pt-1">
               <i class="ti-widget icon-lg"></i>
             </div>
             <div class="col-10 ml-auto mr-3">
-              <h6>Web Design</h6>
-              <p class="subtitle">by tailwind or bootstrap</p>
+              <h6 data-i18n="exp_1_title">Web Design</h6>
+              <p class="subtitle" data-i18n="exp_1_desc">
+                by tailwind or bootstrap
+              </p>
               <hr />
             </div>
           </div>
@@ -579,8 +906,8 @@
               <i class="ti-paint-bucket icon-lg"></i>
             </div>
             <div class="col-10 ml-auto mr-3">
-              <h6>Web Development</h6>
-              <p class="subtitle">in Vuejs or Reactjs</p>
+              <h6 data-i18n="exp_2_title">Web Development</h6>
+              <p class="subtitle" data-i18n="exp_2_desc">in Vuejs or Reactjs</p>
               <hr />
             </div>
           </div>
@@ -589,8 +916,10 @@
               <i class="ti-stats-up icon-lg"></i>
             </div>
             <div class="col-10 ml-auto mr-3">
-              <h6>Graphic</h6>
-              <p class="subtitle">on photoshop and premiere</p>
+              <h6 data-i18n="exp_3_title">Graphic</h6>
+              <p class="subtitle" data-i18n="exp_3_desc">
+                on photoshop and premiere
+              </p>
               <hr />
             </div>
           </div>
@@ -601,33 +930,41 @@
     <!--Resume Section-->
     <section class="section" id="resume">
       <div class="container">
-        <h2 class="mb-5"><span class="text-danger">My</span> Resume</h2>
+        <h2 class="mb-5" data-i18n-html="resume_heading">
+          <span class="text-danger">My</span> Resume
+        </h2>
         <div class="row">
           <div class="col-md-6 col-lg-4">
             <div class="card">
               <div class="card-header">
                 <div class="mt-2">
-                  <h4>Expertise</h4>
+                  <h4 data-i18n="resume_exp_card">Expertise</h4>
                   <span class="line"></span>
                 </div>
               </div>
               <div class="card-body">
-                <h6 class="title text-danger">2022 - Now</h6>
-                <p>Front-end Developer</p>
-                <p class="subtitle">
+                <h6 class="title text-danger" data-i18n="resume_exp1_date">
+                  2022 - Now
+                </h6>
+                <p data-i18n="resume_exp1_role">Front-end Developer</p>
+                <p class="subtitle" data-i18n="resume_exp1_desc">
                   Work by Vuejs, Reactjs, Flutter, Bootstrap and Tailwind
                   Frameworks
                 </p>
                 <hr />
-                <h6 class="title text-danger">2020 - Now</h6>
-                <p>Play and Make Video Games</p>
-                <p class="subtitle">
+                <h6 class="title text-danger" data-i18n="resume_exp2_date">
+                  2020 - Now
+                </h6>
+                <p data-i18n="resume_exp2_role">Play and Make Video Games</p>
+                <p class="subtitle" data-i18n="resume_exp2_desc">
                   Play some games and make it video games and upload to youtube
                 </p>
                 <hr />
-                <h6 class="title text-danger">2018 - Now</h6>
-                <p>Graphic</p>
-                <p class="subtitle">
+                <h6 class="title text-danger" data-i18n="resume_exp3_date">
+                  2018 - Now
+                </h6>
+                <p data-i18n="resume_exp3_role">Graphic</p>
+                <p class="subtitle" data-i18n="resume_exp3_desc">
                   in Photoshop: Create Posters, Visit Cards, Banners, Edit
                   photos and in Premiere: Edit or Create Videos for youtube and
                   video games
@@ -639,28 +976,36 @@
             <div class="card">
               <div class="card-header">
                 <div class="mt-2">
-                  <h4>Education</h4>
+                  <h4 data-i18n="resume_edu_card">Education</h4>
                   <span class="line"></span>
                 </div>
               </div>
               <div class="card-body">
-                <h6 class="title text-danger">2024 - Present</h6>
-                <p>Computer Engineering</p>
-                <p class="subtitle">
+                <h6 class="title text-danger" data-i18n="resume_edu1_date">
+                  2024 - Present
+                </h6>
+                <p data-i18n="resume_edu1_title">Computer Engineering</p>
+                <p class="subtitle" data-i18n="resume_edu1_desc">
                   I am studying Computer Science at Pouyesh Non-Profit
                   University.
                 </p>
                 <hr />
-                <h6 class="title text-danger">2020 - 2023</h6>
-                <p>High School</p>
-                <p class="subtitle">
+                <h6 class="title text-danger" data-i18n="resume_edu2_date">
+                  2020 - 2023
+                </h6>
+                <p data-i18n="resume_edu2_title">High School</p>
+                <p class="subtitle" data-i18n="resume_edu2_desc">
                   I studied Mathematics in high school at Shohada-ye Niroogah
                   High School.
                 </p>
                 <hr />
-                <h6 class="title text-danger">2011 - 2020</h6>
-                <p>Elementary School & Middle School</p>
-                <p class="subtitle">
+                <h6 class="title text-danger" data-i18n="resume_edu3_date">
+                  2011 - 2020
+                </h6>
+                <p data-i18n="resume_edu3_title">
+                  Elementary School & Middle School
+                </p>
+                <p class="subtitle" data-i18n="resume_edu3_desc">
                   I received my elementary school diploma from Ali Ebn Abi Talib
                   School, and my middle school diploma from Ali Akbar School.
                 </p>
@@ -671,7 +1016,7 @@
             <div class="card">
               <div class="card-header">
                 <div class="pull-left">
-                  <h4 class="mt-2">Skills</h4>
+                  <h4 class="mt-2" data-i18n="resume_skills_card">Skills</h4>
                   <span class="line"></span>
                 </div>
               </div>
@@ -747,12 +1092,12 @@
             <div class="card">
               <div class="card-header">
                 <div class="pull-left">
-                  <h4 class="mt-2">Languages</h4>
+                  <h4 class="mt-2" data-i18n="resume_langs_card">Languages</h4>
                   <span class="line"></span>
                 </div>
               </div>
               <div class="card-body pb-2">
-                <h6>English</h6>
+                <h6 data-i18n="lang_english">English</h6>
                 <div class="progress mb-3">
                   <div
                     class="progress-bar bg-danger"
@@ -763,7 +1108,7 @@
                     aria-valuemax="100"
                   ></div>
                 </div>
-                <h6>Persian</h6>
+                <h6 data-i18n="lang_persian">Persian</h6>
                 <div class="progress mb-3">
                   <div
                     class="progress-bar bg-danger"
@@ -784,7 +1129,9 @@
           <div class="resume-pdf-header">
             <h5>
               <i class="fa-regular fa-file-pdf text-danger"></i>
-              <span>Official Resume (PDF Preview)</span>
+              <span data-i18n="pdf_viewer_title"
+                >Official Resume (PDF Preview)</span
+              >
             </h5>
             <div class="resume-pdf-actions">
               <a
@@ -793,14 +1140,16 @@
                 rel="noopener noreferrer"
                 class="btn btn-sm btn-outline-light"
               >
-                <i class="ti-new-window pr-1"></i> Full Screen
+                <i class="ti-new-window pr-1"></i>
+                <span data-i18n="btn_fullscreen">Full Screen</span>
               </a>
               <a
                 href="./assets/MyResume.pdf"
                 download="Ethan-Resume.pdf"
                 class="btn btn-sm btn-danger"
               >
-                <i class="ti-download pr-1"></i> Download PDF
+                <i class="ti-download pr-1"></i>
+                <span data-i18n="btn_download_pdf">Download PDF</span>
               </a>
             </div>
           </div>
@@ -817,7 +1166,9 @@
     <!-- Portfolio Section -->
     <section class="section bg-custom-gray" id="portfolio">
       <div class="container">
-        <h2 class="mb-4"><span class="text-danger">My</span> Portfolio</h2>
+        <h2 class="mb-4" data-i18n-html="portfolio_heading">
+          <span class="text-danger">My</span> Portfolio
+        </h2>
 
         <!-- Filter Buttons -->
         <div class="portfolio-filter-btns" id="portfolioFilters">
@@ -825,6 +1176,7 @@
             type="button"
             class="btn btn-sm btn-outline-danger active"
             data-filter="all"
+            data-i18n="filter_all"
           >
             All Projects (6)
           </button>
@@ -832,6 +1184,7 @@
             type="button"
             class="btn btn-sm btn-outline-danger"
             data-filter="flutter"
+            data-i18n="filter_flutter"
           >
             Flutter / Mobile
           </button>
@@ -839,6 +1192,7 @@
             type="button"
             class="btn btn-sm btn-outline-danger"
             data-filter="react"
+            data-i18n="filter_react"
           >
             React / Web
           </button>
@@ -863,7 +1217,7 @@
               </div>
               <div class="project-card-body">
                 <h5 class="project-title">only_faleh_hafez</h5>
-                <p class="project-desc">
+                <p class="project-desc" data-i18n="proj_1_desc">
                   Persian Hafez divination and poetry app featuring omen reading
                   and ghazal search experience.
                 </p>
@@ -877,7 +1231,8 @@
                     rel="noopener noreferrer"
                     class="btn btn-sm btn-outline-danger"
                   >
-                    View Repo <i class="ti-arrow-top-right ml-1"></i>
+                    <span data-i18n="btn_view_repo">View Repo</span>
+                    <i class="ti-arrow-top-right ml-1"></i>
                   </a>
                 </div>
               </div>
@@ -902,7 +1257,7 @@
               </div>
               <div class="project-card-body">
                 <h5 class="project-title">expense_tracker</h5>
-                <p class="project-desc">
+                <p class="project-desc" data-i18n="proj_2_desc">
                   Personal finance and expense tracking application for logging
                   transactions and monitoring spending.
                 </p>
@@ -916,7 +1271,8 @@
                     rel="noopener noreferrer"
                     class="btn btn-sm btn-outline-danger"
                   >
-                    View Repo <i class="ti-arrow-top-right ml-1"></i>
+                    <span data-i18n="btn_view_repo">View Repo</span>
+                    <i class="ti-arrow-top-right ml-1"></i>
                   </a>
                 </div>
               </div>
@@ -945,7 +1301,7 @@
               </div>
               <div class="project-card-body">
                 <h5 class="project-title">tennis_match_calculator</h5>
-                <p class="project-desc">
+                <p class="project-desc" data-i18n="proj_3_desc">
                   Match and set score tracking calculator designed for racket
                   sports and multi-set gameplay.
                 </p>
@@ -959,7 +1315,8 @@
                     rel="noopener noreferrer"
                     class="btn btn-sm btn-outline-danger"
                   >
-                    View Repo <i class="ti-arrow-top-right ml-1"></i>
+                    <span data-i18n="btn_view_repo">View Repo</span>
+                    <i class="ti-arrow-top-right ml-1"></i>
                   </a>
                 </div>
               </div>
@@ -984,7 +1341,7 @@
               </div>
               <div class="project-card-body">
                 <h5 class="project-title">habit_tracker</h5>
-                <p class="project-desc">
+                <p class="project-desc" data-i18n="proj_4_desc">
                   Daily habit tracker built to help users build consistency,
                   track streaks, and manage routines.
                 </p>
@@ -998,7 +1355,8 @@
                     rel="noopener noreferrer"
                     class="btn btn-sm btn-outline-danger"
                   >
-                    View Repo <i class="ti-arrow-top-right ml-1"></i>
+                    <span data-i18n="btn_view_repo">View Repo</span>
+                    <i class="ti-arrow-top-right ml-1"></i>
                   </a>
                 </div>
               </div>
@@ -1023,7 +1381,7 @@
               </div>
               <div class="project-card-body">
                 <h5 class="project-title">Task Tracker</h5>
-                <p class="project-desc">
+                <p class="project-desc" data-i18n="proj_5_desc">
                   Interactive task management web application built with React
                   for adding, organizing, and completing daily tasks.
                 </p>
@@ -1037,7 +1395,8 @@
                     rel="noopener noreferrer"
                     class="btn btn-sm btn-outline-danger"
                   >
-                    View Repo <i class="ti-arrow-top-right ml-1"></i>
+                    <span data-i18n="btn_view_repo">View Repo</span>
+                    <i class="ti-arrow-top-right ml-1"></i>
                   </a>
                 </div>
               </div>
@@ -1062,11 +1421,13 @@
                     )
                   "
                 />
-                <span class="project-badge">League / Sports</span>
+                <span class="project-badge" data-i18n="proj_6_badge"
+                  >League / Sports</span
+                >
               </div>
               <div class="project-card-body">
                 <h5 class="project-title">Ping_Pong_League_Calculator</h5>
-                <p class="project-desc">
+                <p class="project-desc" data-i18n="proj_6_desc">
                   Table tennis league calculator and match tracker for managing
                   set scores, deuce outcomes, and standings.
                 </p>
@@ -1080,7 +1441,8 @@
                     rel="noopener noreferrer"
                     class="btn btn-sm btn-outline-danger"
                   >
-                    View Repo <i class="ti-arrow-top-right ml-1"></i>
+                    <span data-i18n="btn_view_repo">View Repo</span>
+                    <i class="ti-arrow-top-right ml-1"></i>
                   </a>
                 </div>
               </div>
@@ -1090,9 +1452,66 @@
       </div>
     </section>
 
+    <!-- Projects Section (Synced directly with Portfolio items) -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div
+          class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3"
+        >
+          <h2 class="mb-0" data-i18n-html="projects_heading">
+            <span class="text-danger">Featured</span> Projects
+          </h2>
+          <a href="#portfolio" class="btn btn-sm btn-outline-secondary">
+            <i class="fa-solid fa-layer-group mr-1"></i>
+            <span data-i18n="projects_jump_portfolio"
+              >Jump to Portfolio Cards</span
+            >
+          </a>
+        </div>
+        <p class="text-muted mb-4" data-i18n="projects_subtitle">
+          Live directory synced directly with your portfolio repositories.
+        </p>
+
+        <div class="portfolio-filter-btns" id="syncedProjectsFilters">
+          <button
+            type="button"
+            class="btn btn-sm btn-outline-danger active"
+            data-filter="all"
+            data-i18n="filter_all"
+          >
+            All Projects (6)
+          </button>
+          <button
+            type="button"
+            class="btn btn-sm btn-outline-danger"
+            data-filter="flutter"
+            data-i18n="filter_flutter"
+          >
+            Flutter / Mobile
+          </button>
+          <button
+            type="button"
+            class="btn btn-sm btn-outline-danger"
+            data-filter="react"
+            data-i18n="filter_react"
+          >
+            React / Web
+          </button>
+        </div>
+
+        <div
+          id="syncedProjectsList"
+          class="d-flex flex-column"
+          style="gap: 14px"
+        ></div>
+      </div>
+    </section>
+
     <section class="section" id="service">
       <div class="container">
-        <h2 class="mb-5 pb-4"><span class="text-danger">My</span> Services</h2>
+        <h2 class="mb-5 pb-4" data-i18n-html="services_heading">
+          <span class="text-danger">My</span> Services
+        </h2>
         <div class="row">
           <div class="col-md-4 col-sm-6">
             <div class="card mb-5">
@@ -1100,10 +1519,10 @@
                 <i class="ti-mobile text-danger" aria-hidden="true"></i>
               </div>
               <div class="card-body px-4 py-3">
-                <h5 class="mb-3 card-title text-dark">
+                <h5 class="mb-3 card-title text-dark" data-i18n="srv_1_title">
                   Mobile Application Development
                 </h5>
-                <p class="subtitle">
+                <p class="subtitle" data-i18n="srv_1_desc">
                   Experienced in building mobile applications using Flutter and
                   React Native for both Android and iOS platforms.
                 </p>
@@ -1116,8 +1535,10 @@
                 <i class="ti-desktop text-danger" aria-hidden="true"></i>
               </div>
               <div class="card-body px-4 py-3">
-                <h5 class="mb-3 card-title text-dark">Web Development</h5>
-                <p class="subtitle">
+                <h5 class="mb-3 card-title text-dark" data-i18n="srv_2_title">
+                  Web Development
+                </h5>
+                <p class="subtitle" data-i18n="srv_2_desc">
                   Proficient in creating websites using HTML, CSS, JavaScript,
                   and various web frameworks (e.g., React, Angular, etc.).
                 </p>
@@ -1130,8 +1551,10 @@
                 <i class="ti-paint-roller text-danger" aria-hidden="true"></i>
               </div>
               <div class="card-body px-4 py-3">
-                <h5 class="mb-3 card-title text-dark">Graphic Design</h5>
-                <p class="subtitle">
+                <h5 class="mb-3 card-title text-dark" data-i18n="srv_3_title">
+                  Graphic Design
+                </h5>
+                <p class="subtitle" data-i18n="srv_3_desc">
                   Skilled in using Adobe Photoshop for image editing and design,
                   including creating logos, banners, and social media content.
                 </p>
@@ -1144,8 +1567,10 @@
                 <i class="ti-gallery text-danger" aria-hidden="true"></i>
               </div>
               <div class="card-body px-4 py-3">
-                <h5 class="mb-3 card-title text-dark">Video Editing</h5>
-                <p class="subtitle">
+                <h5 class="mb-3 card-title text-dark" data-i18n="srv_4_title">
+                  Video Editing
+                </h5>
+                <p class="subtitle" data-i18n="srv_4_desc">
                   Proficient in Adobe Premiere for video editing, creating
                   professional-quality videos for various platforms.
                 </p>
@@ -1158,10 +1583,15 @@
 
     <section class="section bg-dark py-5">
       <div class="container text-center">
-        <h2 class="text-light mb-5 font-weight-normal">
+        <h2
+          class="text-light mb-5 font-weight-normal"
+          data-i18n="freelance_title"
+        >
           I Am Available For FreeLance And Hiring
         </h2>
-        <a href="#contact" class="btn bg-primary w-lg">Hire me</a>
+        <a href="#contact" class="btn bg-primary w-lg" data-i18n="btn_hire_me"
+          >Hire me</a
+        >
       </div>
     </section>
 
@@ -1171,7 +1601,9 @@
         <div class="row">
           <div class="col-lg-8">
             <div class="contact-form-card">
-              <h4 class="contact-title">Send a message</h4>
+              <h4 class="contact-title" data-i18n="contact_form_title">
+                Send a message
+              </h4>
               <form id="contact-form">
                 <div class="form-group">
                   <input
@@ -1180,6 +1612,7 @@
                     class="form-control"
                     type="text"
                     placeholder="Name *"
+                    data-i18n-placeholder="form_name_ph"
                     required
                   />
                 </div>
@@ -1190,6 +1623,7 @@
                     class="form-control"
                     type="email"
                     placeholder="Email *"
+                    data-i18n-placeholder="form_email_ph"
                     required
                   />
                 </div>
@@ -1199,6 +1633,7 @@
                     name="message"
                     class="form-control"
                     placeholder="Message *"
+                    data-i18n-placeholder="form_msg_ph"
                     rows="7"
                     required
                   ></textarea>
@@ -1208,6 +1643,7 @@
                     type="submit"
                     id="send-btn"
                     class="form-control btn btn-primary"
+                    data-i18n="btn_send_msg"
                   >
                     Send Message
                   </button>
@@ -1222,15 +1658,17 @@
           </div>
           <div class="col-lg-4">
             <div class="contact-info-card">
-              <h4 class="contact-title">Get in touch</h4>
+              <h4 class="contact-title" data-i18n="contact_info_title">
+                Get in touch
+              </h4>
               <div class="row mb-2">
                 <div class="col-1 pt-1 mr-1">
                   <i class="ti-mobile icon-md"></i>
                 </div>
                 <div class="col-10">
                   <h6 class="d-inline">
-                    Phone : <br />
-                    <span class="text-muted">+ (98) 992-85-7419</span>
+                    <span data-i18n="contact_phone_label">Phone :</span> <br />
+                    <span class="text-muted" dir="ltr">+ (98) 992-85-7419</span>
                   </h6>
                 </div>
               </div>
@@ -1240,7 +1678,7 @@
                 </div>
                 <div class="col-10">
                   <h6 class="d-inline">
-                    Email :<br />
+                    <span data-i18n="contact_email_label">Email :</span><br />
                     <span class="text-muted">mheidari831003@gmail.com</span>
                   </h6>
                 </div>
@@ -1260,8 +1698,8 @@
           <script>
             document.write(new Date().getFullYear());
           </script>
-          Created With
-          <span class="text-danger">Ethan</span>
+          <span data-i18n="footer_created">Created With</span>
+          <span class="text-danger" data-i18n="footer_author">Ethan</span>
         </p>
       </div>
     </footer>
@@ -1282,8 +1720,10 @@
         >
           <div class="modal-header bg-dark text-white">
             <h5 class="modal-title" id="resumeModalLabel">
-              <i class="fa-regular fa-file-pdf text-danger mr-2"></i>Ethan -
-              Curriculum Vitae
+              <i class="fa-regular fa-file-pdf text-danger mr-2"></i
+              ><span data-i18n="modal_resume_title"
+                >Ethan - Curriculum Vitae</span
+              >
             </h5>
             <div>
               <a
@@ -1291,7 +1731,8 @@
                 download="Ethan-Resume.pdf"
                 class="btn btn-sm btn-danger mr-2"
               >
-                <i class="ti-download pr-1"></i> Download
+                <i class="ti-download pr-1"></i>
+                <span data-i18n="btn_download">Download</span>
               </a>
               <button
                 type="button"
@@ -1315,13 +1756,379 @@
     </div>
 
     <script>
+      const translations = {
+        en: {
+          page_title: "Ethan | Front-end Developer",
+          hero_subtitle: "Hello, I am",
+          hero_title: "ETHAN",
+          hero_role: "Front end Designer | Developer | Graphist",
+          btn_download_resume: "Download Resume",
+          btn_view_pdf: "View PDF",
+          nav_home: "Home",
+          nav_about: "About",
+          nav_resume: "Resume",
+          brand_title: "ETHAN",
+          brand_subtitle: "Web & Application Designer | Developer",
+          nav_portfolio: "Portfolio",
+          nav_projects: "Projects",
+          nav_services: "Services",
+          nav_contact: "Contact",
+          about_who_title: "Who am I ?",
+          about_who_heading:
+            "A Web Designer / Developer Located In Our Lovely Earth",
+          about_who_desc:
+            "Hello, I'm Mohammadreza Heydari, a 21-year-old programmer with a strong passion for learning. I love exploring different fields and understanding how everything works. My main interests revolve around computers and programming. I have experience in website and mobile application development, and I’ve also worked with photo and video editing.",
+          btn_download_cv: "Download My CV",
+          btn_preview_cv: "Preview CV",
+          about_info_title: "Personal Info",
+          info_birthdate_label: "Birthdate",
+          info_birthdate_val: "6/10/2004",
+          info_email_label: "Email",
+          info_phone_label: "Phone",
+          info_telegram_label: "Telegram",
+          info_linkedin_label: "Linkedin",
+          about_exp_title: "My Expertise",
+          exp_1_title: "Web Design",
+          exp_1_desc: "by tailwind or bootstrap",
+          exp_2_title: "Web Development",
+          exp_2_desc: "in Vuejs or Reactjs",
+          exp_3_title: "Graphic",
+          exp_3_desc: "on photoshop and premiere",
+          resume_heading: '<span class="text-danger">My</span> Resume',
+          resume_exp_card: "Expertise",
+          resume_exp1_date: "2022 - Now",
+          resume_exp1_role: "Front-end Developer",
+          resume_exp1_desc:
+            "Work by Vuejs, Reactjs, Flutter, Bootstrap and Tailwind Frameworks",
+          resume_exp2_date: "2020 - Now",
+          resume_exp2_role: "Play and Make Video Games",
+          resume_exp2_desc:
+            "Play some games and make it video games and upload to youtube",
+          resume_exp3_date: "2018 - Now",
+          resume_exp3_role: "Graphic",
+          resume_exp3_desc:
+            "in Photoshop: Create Posters, Visit Cards, Banners, Edit photos and in Premiere: Edit or Create Videos for youtube and video games",
+          resume_edu_card: "Education",
+          resume_edu1_date: "2024 - Present",
+          resume_edu1_title: "Computer Engineering",
+          resume_edu1_desc:
+            "I am studying Computer Science at Pouyesh Non-Profit University.",
+          resume_edu2_date: "2020 - 2023",
+          resume_edu2_title: "High School",
+          resume_edu2_desc:
+            "I studied Mathematics in high school at Shohada-ye Niroogah High School.",
+          resume_edu3_date: "2011 - 2020",
+          resume_edu3_title: "Elementary School & Middle School",
+          resume_edu3_desc:
+            "I received my elementary school diploma from Ali Ebn Abi Talib School, and my middle school diploma from Ali Akbar School.",
+          resume_skills_card: "Skills",
+          resume_langs_card: "Languages",
+          lang_english: "English",
+          lang_persian: "Persian",
+          pdf_viewer_title: "Official Resume (PDF Preview)",
+          btn_fullscreen: "Full Screen",
+          btn_download_pdf: "Download PDF",
+          portfolio_heading: '<span class="text-danger">My</span> Portfolio',
+          filter_all: "All Projects (6)",
+          filter_flutter: "Flutter / Mobile",
+          filter_react: "React / Web",
+          proj_1_desc:
+            "Persian Hafez divination and poetry app featuring omen reading and ghazal search experience.",
+          proj_2_desc:
+            "Personal finance and expense tracking application for logging transactions and monitoring spending.",
+          proj_3_desc:
+            "Match and set score tracking calculator designed for racket sports and multi-set gameplay.",
+          proj_4_desc:
+            "Daily habit tracker built to help users build consistency, track streaks, and manage routines.",
+          proj_5_desc:
+            "Interactive task management web application built with React for adding, organizing, and completing daily tasks.",
+          proj_6_badge: "League / Sports",
+          proj_6_desc:
+            "Table tennis league calculator and match tracker for managing set scores, deuce outcomes, and standings.",
+          btn_view_repo: "View Repo",
+          projects_heading:
+            '<span class="text-danger">Featured</span> Projects',
+          projects_jump_portfolio: "Jump to Portfolio Cards",
+          projects_subtitle:
+            "Live directory synced directly with your portfolio repositories.",
+          services_heading: '<span class="text-danger">My</span> Services',
+          srv_1_title: "Mobile Application Development",
+          srv_1_desc:
+            "Experienced in building mobile applications using Flutter and React Native for both Android and iOS platforms.",
+          srv_2_title: "Web Development",
+          srv_2_desc:
+            "Proficient in creating websites using HTML, CSS, JavaScript, and various web frameworks (e.g., React, Angular, etc.).",
+          srv_3_title: "Graphic Design",
+          srv_3_desc:
+            "Skilled in using Adobe Photoshop for image editing and design, including creating logos, banners, and social media content.",
+          srv_4_title: "Video Editing",
+          srv_4_desc:
+            "Proficient in Adobe Premiere for video editing, creating professional-quality videos for various platforms.",
+          freelance_title: "I Am Available For FreeLance And Hiring",
+          btn_hire_me: "Hire me",
+          contact_form_title: "Send a message",
+          form_name_ph: "Name *",
+          form_email_ph: "Email *",
+          form_msg_ph: "Message *",
+          btn_send_msg: "Send Message",
+          btn_sending: "Sending...",
+          status_success: "Your message has been sent successfully!",
+          status_fallback:
+            "Direct send failed. Opening Gmail with your message ready to send...",
+          contact_info_title: "Get in touch",
+          contact_phone_label: "Phone :",
+          contact_email_label: "Email :",
+          footer_created: "Created With",
+          footer_author: "Ethan",
+          modal_resume_title: "Ethan - Curriculum Vitae",
+          btn_download: "Download",
+          theme_dark: "Dark",
+          theme_light: "Light",
+          lang_toggle_text: "FA",
+        },
+        fa: {
+          page_title: "اتان (محمدرضا حیدری) | توسعه‌دهنده فرانت‌اند",
+          hero_subtitle: "سلام، من",
+          hero_title: "اتان",
+          hero_role: "طراح و توسعه‌دهنده فرانت‌اند | گرافیست",
+          btn_download_resume: "دانلود رزومه",
+          btn_view_pdf: "مشاهده PDF",
+          nav_home: "خانه",
+          nav_about: "درباره من",
+          nav_resume: "رزومه",
+          brand_title: "اتان",
+          brand_subtitle: "طراح و توسعه‌دهنده وب و اپلیکیشن",
+          nav_portfolio: "نمونه کارها",
+          nav_projects: "پروژه‌ها",
+          nav_services: "خدمات",
+          nav_contact: "تماس با من",
+          about_who_title: "من کیستم؟",
+          about_who_heading:
+            "طراح و توسعه‌دهنده وب و اپلیکیشن ساکن این زمین دوست‌داشتنی",
+          about_who_desc:
+            "سلام، من محمدرضا حیدری هستم؛ برنامه‌نویس ۲۱ ساله با اشتیاق فراوان به یادگیری. به کاوش در حوزه‌های مختلف و درک نحوه عملکرد سیستم‌ها علاقه دارم. تمرکز اصلی من روی کامپیوتر و برنامه‌نویسی است و در زمینه طراحی وب‌سایت، توسعه اپلیکیشن موبایل و همچنین تدوین عکس و ویدیو تجربه دارم.",
+          btn_download_cv: "دانلود فایل رزومه",
+          btn_preview_cv: "پیش‌نمایش رزومه",
+          about_info_title: "اطلاعات فردی",
+          info_birthdate_label: "تاریخ تولد",
+          info_birthdate_val: "۱۳۸۳/۰۷/۱۵",
+          info_email_label: "ایمیل",
+          info_phone_label: "شماره تماس",
+          info_telegram_label: "تلگرام",
+          info_linkedin_label: "لینکدین",
+          about_exp_title: "تخصص‌های من",
+          exp_1_title: "طراحی رابط کاربری وب",
+          exp_1_desc: "با فریم‌ورک‌های Tailwind و Bootstrap",
+          exp_2_title: "توسعه وب",
+          exp_2_desc: "با Vue.js و React.js",
+          exp_3_title: "گرافیک و تدوین",
+          exp_3_desc: "با نرم‌افزارهای Photoshop و Premiere",
+          resume_heading: '<span class="text-danger">رزومه</span> من',
+          resume_exp_card: "سوابق و مهارت‌های عملی",
+          resume_exp1_date: "۱۴۰۱ - اکنون",
+          resume_exp1_role: "توسعه‌دهنده فرانت‌اند",
+          resume_exp1_desc:
+            "توسعه رابط کاربری با فریم‌ورک‌های Vue.js، React.js، Flutter، Bootstrap و Tailwind",
+          resume_exp2_date: "۱۳۹۹ - اکنون",
+          resume_exp2_role: "بازی‌سازی و تولید محتوای ویدیویی",
+          resume_exp2_desc:
+            "تجربه بازی‌های ویدیویی، ساخت محتوای مرتبط و انتشار در یوتیوب",
+          resume_exp3_date: "۱۳۹۷ - اکنون",
+          resume_exp3_role: "طراحی گرافیک",
+          resume_exp3_desc:
+            "طراحی پوستر، کارت ویزیت، بنر و ویرایش تصاویر در فتوشاپ و تدوین ویدیو برای یوتیوب و بازی‌های ویدیویی در پریمیر",
+          resume_edu_card: "تحصیلات",
+          resume_edu1_date: "۱۴۰۳ - اکنون",
+          resume_edu1_title: "مهندسی کامپیوتر",
+          resume_edu1_desc:
+            "دانشجوی رشته مهندسی کامپیوتر در دانشگاه غیرانتفاعی پویش",
+          resume_edu2_date: "۱۳۹۹ - ۱۴۰۲",
+          resume_edu2_title: "دوره متوسطه دوم",
+          resume_edu2_desc:
+            "تحصیل در رشته ریاضی و فیزیک در دبیرستان شهدای نیروگاه",
+          resume_edu3_date: "۱۳۹۰ - ۱۳۹۹",
+          resume_edu3_title: "دوره ابتدایی و متوسطه اول",
+          resume_edu3_desc:
+            "اخذ مدرک ابتدایی از دبستان علی ابن ابی‌طالب و مدرک متوسطه اول از مدرسه علی‌اکبر",
+          resume_skills_card: "مهارت‌ها",
+          resume_langs_card: "زبان‌ها",
+          lang_english: "انگلیسی",
+          lang_persian: "فارسی",
+          pdf_viewer_title: "رزومه رسمی (پیش‌نمایش PDF)",
+          btn_fullscreen: "تمام صفحه",
+          btn_download_pdf: "دانلود PDF",
+          portfolio_heading: '<span class="text-danger">نمونه کارهای</span> من',
+          filter_all: "همه پروژه‌ها (۶)",
+          filter_flutter: "فلاتر / موبایل",
+          filter_react: "ری‌اکت / وب",
+          proj_1_desc:
+            "اپلیکیشن فال حافظ و دیوان اشعار با امکان گرفتن فال، مشاهده تفسیر و جستجو در غزلیات.",
+          proj_2_desc:
+            "اپلیکیشن مدیریت مالی شخصی و ثبت هزینه‌ها برای کنترل تراکنش‌ها و مخارج روزانه.",
+          proj_3_desc:
+            "اپلیکیشن محاسبه‌گر امتیاز و ست‌شماری مسابقات تنیس و ورزش‌های راکتی.",
+          proj_4_desc:
+            "اپلیکیشن ردیاب عادت‌های روزانه برای ایجاد نظم، ثبت استریک‌ها و مدیریت برنامه‌های فردی.",
+          proj_5_desc:
+            "وب‌اپلیکیشن تعاملی مدیریت کارها ساخته‌شده با React برای افزودن، دسته‌بندی و پیگیری تسک‌های روزانه.",
+          proj_6_badge: "لیگ / ورزشی",
+          proj_6_desc:
+            "اپلیکیشن محاسبه‌گر لیگ پینگ‌پنگ برای مدیریت امتیاز ست‌ها، نتایج دیوس و جدول رده‌بندی.",
+          btn_view_repo: "مشاهده مخزن",
+          projects_heading: '<span class="text-danger">پروژه‌های</span> من',
+          projects_jump_portfolio: "رفتن به کارت‌های نمونه کار",
+          projects_subtitle:
+            "فهرست پروژه‌ها که مستقیماً با آیتم‌های نمونه کار شما همگام‌سازی شده است.",
+          services_heading: '<span class="text-danger">خدمات</span> من',
+          srv_1_title: "توسعه اپلیکیشن موبایل",
+          srv_1_desc:
+            "طراحی و ساخت اپلیکیشن‌های موبایل برای اندروید و iOS با استفاده از Flutter و React Native.",
+          srv_2_title: "توسعه وب‌سایت",
+          srv_2_desc:
+            "پیاده‌سازی وب‌سایت‌های مدرن و واکنش‌گرا با HTML، CSS، JavaScript و فریم‌ورک‌هایی مانند React.",
+          srv_3_title: "طراحی گرافیک",
+          srv_3_desc:
+            "طراحی لوگو، بنر، محتوای شبکه‌های اجتماعی و ویرایش حرفه‌ای تصاویر با Adobe Photoshop.",
+          srv_4_title: "تدوین ویدیو",
+          srv_4_desc:
+            "تدوین و ساخت ویدیوهای حرفه‌ای برای پلتفرم‌های مختلف با نرم‌افزار Adobe Premiere.",
+          freelance_title: "آماده همکاری به صورت فریلنسری و استخدامی هستم",
+          btn_hire_me: "همکاری با من",
+          contact_form_title: "ارسال پیام",
+          form_name_ph: "نام و نام خانوادگی *",
+          form_email_ph: "ایمیل *",
+          form_msg_ph: "متن پیام *",
+          btn_send_msg: "ارسال پیام",
+          btn_sending: "در حال ارسال...",
+          status_success: "پیام شما با موفقیت ارسال شد!",
+          status_fallback:
+            "ارسال مستقیم انجام نشد. در حال باز کردن جیمیل با متن پیام شما...",
+          contact_info_title: "راه‌های ارتباطی",
+          contact_phone_label: "تلفن :",
+          contact_email_label: "ایمیل :",
+          footer_created: "ساخته شده توسط",
+          footer_author: "اتان (محمدرضا حیدری)",
+          modal_resume_title: "رزومه اتان (محمدرضا حیدری)",
+          btn_download: "دانلود",
+          theme_dark: "تیره",
+          theme_light: "روشن",
+          lang_toggle_text: "EN",
+        },
+      };
+
+      let currentLang = "en";
+
+      function getCurrentDict() {
+        return translations[currentLang] || translations.en;
+      }
+
+      function syncProjectsFromPortfolio() {
+        const syncedList = document.getElementById("syncedProjectsList");
+        const portfolioItems = document.querySelectorAll(
+          "#portfolioGrid .portfolio-item",
+        );
+        if (!syncedList || !portfolioItems.length) return;
+
+        const dict = getCurrentDict();
+        syncedList.innerHTML = "";
+
+        portfolioItems.forEach((item) => {
+          const category = item.getAttribute("data-category") || "all";
+          const title =
+            item.querySelector(".project-title")?.textContent.trim() || "";
+          const desc =
+            item.querySelector(".project-desc")?.textContent.trim() || "";
+          const badge =
+            item.querySelector(".project-badge")?.textContent.trim() || "";
+          const repoUrl =
+            item.querySelector(".project-footer a")?.getAttribute("href") ||
+            "#";
+
+          const row = document.createElement("div");
+          row.className = "synced-project-row";
+          row.setAttribute("data-category", category);
+
+          row.innerHTML = `
+            <div style="max-width: 720px;">
+              <div class="d-flex align-items-center flex-wrap gap-2 mb-1">
+                <h5 class="project-title mb-0">${title}</h5>
+                <span class="badge badge-danger">${badge}</span>
+              </div>
+              <p class="project-desc mb-0">${desc}</p>
+            </div>
+            <div>
+              <a
+                href="${repoUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-sm btn-outline-danger"
+              >
+                <span>${dict.btn_view_repo}</span>
+                <i class="ti-arrow-top-right ml-1"></i>
+              </a>
+            </div>
+          `;
+
+          syncedList.appendChild(row);
+        });
+      }
+
+      function applyLanguage(lang) {
+        currentLang = lang === "fa" ? "fa" : "en";
+        const dict = getCurrentDict();
+
+        document.documentElement.lang = currentLang;
+        document.documentElement.dir = currentLang === "fa" ? "rtl" : "ltr";
+        document.title = dict.page_title;
+
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (dict[key] !== undefined) {
+            el.textContent = dict[key];
+          }
+        });
+
+        document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+          const key = el.getAttribute("data-i18n-html");
+          if (dict[key] !== undefined) {
+            el.innerHTML = dict[key];
+          }
+        });
+
+        document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+          const key = el.getAttribute("data-i18n-placeholder");
+          if (dict[key] !== undefined) {
+            el.setAttribute("placeholder", dict[key]);
+          }
+        });
+
+        const langLabel = document.getElementById("langLabel");
+        if (langLabel) {
+          langLabel.textContent = dict.lang_toggle_text;
+        }
+
+        const isDark = document.body.classList.contains("dark-mode");
+        const themeLabelEl = document.getElementById("darkModeLabel");
+        if (themeLabelEl) {
+          themeLabelEl.textContent = isDark
+            ? dict.theme_light
+            : dict.theme_dark;
+        }
+
+        syncProjectsFromPortfolio();
+      }
+
       (function () {
-        const storageKey = "ethan_portfolio_theme";
+        const themeStorageKey = "ethan_portfolio_theme";
+        const langStorageKey = "ethan_portfolio_lang";
+
         const toggleBtn = document.getElementById("darkModeToggle");
         const iconEl = document.getElementById("darkModeIcon");
         const labelEl = document.getElementById("darkModeLabel");
+        const langToggleBtn = document.getElementById("langToggle");
 
         function applyTheme(isDark) {
+          const dict = getCurrentDict();
           document.body.classList.toggle("dark-mode", isDark);
           if (iconEl) {
             iconEl.className = isDark
@@ -1329,23 +2136,34 @@
               : "fa-regular fa-moon";
           }
           if (labelEl) {
-            labelEl.textContent = isDark ? "Light" : "Dark";
+            labelEl.textContent = isDark ? dict.theme_light : dict.theme_dark;
           }
         }
 
-        const savedTheme = localStorage.getItem(storageKey);
+        const savedLang = localStorage.getItem(langStorageKey);
+        const initialLang = savedLang === "fa" ? "fa" : "en";
+        applyLanguage(initialLang);
+
+        const savedTheme = localStorage.getItem(themeStorageKey);
         const prefersDark =
           window.matchMedia &&
           window.matchMedia("(prefers-color-scheme: dark)").matches;
         const initialDark = savedTheme ? savedTheme === "dark" : prefersDark;
-
         applyTheme(initialDark);
 
         if (toggleBtn) {
           toggleBtn.addEventListener("click", function () {
             const nextDark = !document.body.classList.contains("dark-mode");
             applyTheme(nextDark);
-            localStorage.setItem(storageKey, nextDark ? "dark" : "light");
+            localStorage.setItem(themeStorageKey, nextDark ? "dark" : "light");
+          });
+        }
+
+        if (langToggleBtn) {
+          langToggleBtn.addEventListener("click", function () {
+            const nextLang = currentLang === "en" ? "fa" : "en";
+            applyLanguage(nextLang);
+            localStorage.setItem(langStorageKey, nextLang);
           });
         }
       })();
@@ -1366,6 +2184,8 @@
       }
 
       document.addEventListener("DOMContentLoaded", function () {
+        syncProjectsFromPortfolio();
+
         const filterButtons = document.querySelectorAll(
           "#portfolioFilters button",
         );
@@ -1386,6 +2206,31 @@
                 item.style.display = "";
               } else {
                 item.style.display = "none";
+              }
+            });
+          });
+        });
+
+        const syncedFilterButtons = document.querySelectorAll(
+          "#syncedProjectsFilters button",
+        );
+
+        syncedFilterButtons.forEach((btn) => {
+          btn.addEventListener("click", function () {
+            syncedFilterButtons.forEach((b) => b.classList.remove("active"));
+            this.classList.add("active");
+
+            const filterValue = this.getAttribute("data-filter");
+            const syncedRows = document.querySelectorAll(
+              "#syncedProjectsList .synced-project-row",
+            );
+
+            syncedRows.forEach((row) => {
+              const category = row.getAttribute("data-category");
+              if (filterValue === "all" || category === filterValue) {
+                row.style.display = "";
+              } else {
+                row.style.display = "none";
               }
             });
           });
@@ -1427,15 +2272,15 @@
         contactForm.addEventListener("submit", function (event) {
           event.preventDefault();
 
+          const dict = getCurrentDict();
           const nameVal = document.getElementById("user-name").value.trim();
           const emailVal = document.getElementById("user-email").value.trim();
           const messageVal = document
             .getElementById("user-message")
             .value.trim();
 
-          const originalBtnText = sendBtn.textContent;
           sendBtn.disabled = true;
-          sendBtn.textContent = "Sending...";
+          sendBtn.textContent = dict.btn_sending;
           statusBox.classList.add("d-none");
 
           const templateParams = {
@@ -1447,20 +2292,17 @@
           emailjs
             .send("service_xtat7s8", "template_o56bprt", templateParams)
             .then(function () {
-              showStatus("success", "Your message has been sent successfully!");
+              showStatus("success", dict.status_success);
               contactForm.reset();
             })
             .catch(function (error) {
               console.error("EmailJS Error:", error);
-              showStatus(
-                "warning",
-                "Direct send failed. Opening Gmail with your message ready to send...",
-              );
+              showStatus("warning", dict.status_fallback);
               openGmailCompose(nameVal, emailVal, messageVal);
             })
             .finally(function () {
               sendBtn.disabled = false;
-              sendBtn.textContent = originalBtnText;
+              sendBtn.textContent = getCurrentDict().btn_send_msg;
             });
         });
       });
@@ -1487,4 +2329,3 @@
     <script src="assets/js/johndoe.js"></script>
   </body>
 </html>
-```[cite: 1]
