@@ -202,6 +202,175 @@
           align-items: flex-start;
         }
       }
+
+      /* Dark & Light Theme Readability */
+      .theme-toggle-btn {
+        border-radius: 999px;
+        padding: 6px 12px;
+        font-size: 0.85rem;
+        line-height: 1.2;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition:
+          background-color 0.2s ease,
+          color 0.2s ease,
+          border-color 0.2s ease;
+      }
+
+      body.dark-mode {
+        background-color: #0e131a;
+        color: #e6ecf5;
+      }
+
+      body.dark-mode .navbar {
+        background-color: #151b24 !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      body.dark-mode .navbar .nav-link,
+      body.dark-mode .navbar .brand-title {
+        color: #e6ecf5 !important;
+      }
+
+      body.dark-mode .navbar .nav-link.active,
+      body.dark-mode .navbar .nav-link:hover,
+      body.dark-mode .navbar .brand-subtitle {
+        color: #f85c70 !important;
+      }
+
+      body.dark-mode .navbar-toggler {
+        border-color: rgba(255, 255, 255, 0.24);
+      }
+
+      body.dark-mode .navbar-toggler-icon {
+        filter: invert(1);
+      }
+
+      body.dark-mode .about-section,
+      body.dark-mode .section,
+      body.dark-mode .section.bg-custom-gray,
+      body.dark-mode .contact {
+        background-color: #0e131a !important;
+        color: #e6ecf5;
+      }
+
+      body.dark-mode .about-card,
+      body.dark-mode .card,
+      body.dark-mode .contact-form-card,
+      body.dark-mode .contact-info-card,
+      body.dark-mode .resume-pdf-card,
+      body.dark-mode .project-card,
+      body.dark-mode .modal-content {
+        background-color: #161c26 !important;
+        color: #e6ecf5 !important;
+        border-color: rgba(255, 255, 255, 0.09) !important;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
+      }
+
+      body.dark-mode .card-header,
+      body.dark-mode .card-body,
+      body.dark-mode .modal-body {
+        background-color: transparent !important;
+        color: #e6ecf5 !important;
+      }
+
+      body.dark-mode h1,
+      body.dark-mode h2,
+      body.dark-mode h3,
+      body.dark-mode h4,
+      body.dark-mode h5,
+      body.dark-mode h6,
+      body.dark-mode .card-title,
+      body.dark-mode .card-title.text-dark,
+      body.dark-mode .project-title,
+      body.dark-mode .contact-title {
+        color: #f3f6fb !important;
+      }
+
+      body.dark-mode p,
+      body.dark-mode li,
+      body.dark-mode .info li,
+      body.dark-mode .subtitle,
+      body.dark-mode .project-desc {
+        color: #b8c2d1 !important;
+      }
+
+      body.dark-mode .info li span,
+      body.dark-mode .about-card strong {
+        color: #f3f6fb !important;
+      }
+
+      body.dark-mode .text-muted {
+        color: #9aa7b8 !important;
+      }
+
+      body.dark-mode .social-link {
+        color: #d4dce8 !important;
+      }
+
+      body.dark-mode .social-link:hover {
+        color: #f85c70 !important;
+      }
+
+      body.dark-mode .project-footer,
+      body.dark-mode .modal-header,
+      body.dark-mode .modal-footer {
+        border-color: rgba(255, 255, 255, 0.09) !important;
+      }
+
+      body.dark-mode .progress {
+        background-color: rgba(255, 255, 255, 0.1);
+      }
+
+      body.dark-mode hr {
+        border-top-color: rgba(255, 255, 255, 0.09);
+      }
+
+      body.dark-mode .form-control {
+        background-color: #10151d;
+        color: #f3f6fb;
+        border-color: rgba(255, 255, 255, 0.16);
+      }
+
+      body.dark-mode .form-control::placeholder {
+        color: #8b98aa;
+      }
+
+      body.dark-mode .form-control:focus {
+        background-color: #121822;
+        color: #ffffff;
+        border-color: #f85c70;
+      }
+
+      body.dark-mode .resume-pdf-header {
+        background-color: #10141c;
+        color: #f3f6fb;
+      }
+
+      body.dark-mode .resume-pdf-frame {
+        background-color: #11161f;
+      }
+
+      body.dark-mode .btn-outline-dark {
+        color: #e6ecf5;
+        border-color: rgba(255, 255, 255, 0.28);
+      }
+
+      body.dark-mode .btn-outline-dark:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+        color: #ffffff;
+      }
+
+      body.dark-mode .btn-outline-light {
+        color: #f3f6fb;
+        border-color: rgba(255, 255, 255, 0.35);
+      }
+
+      body.dark-mode .btn-outline-light:hover {
+        background-color: rgba(255, 255, 255, 0.14);
+        color: #ffffff;
+      }
     </style>
   </head>
   <body data-spy="scroll" data-target="." data-offset="40" id="home">
@@ -306,7 +475,7 @@
               </div>
             </li>
           </ul>
-          <ul class="navbar-nav ml-auto">
+          <ul class="navbar-nav ml-auto align-items-lg-center">
             <li class="nav-item">
               <a href="#portfolio" class="nav-link">Portfolio</a>
             </li>
@@ -315,6 +484,18 @@
             </li>
             <li class="nav-item last-item">
               <a href="#contact" class="nav-link">Contact</a>
+            </li>
+            <li class="nav-item ml-lg-2 mt-2 mt-lg-0">
+              <button
+                type="button"
+                id="darkModeToggle"
+                class="btn btn-sm btn-outline-dark theme-toggle-btn"
+                aria-label="Toggle dark mode"
+                title="Toggle dark mode"
+              >
+                <i class="fa-regular fa-moon" id="darkModeIcon"></i>
+                <span id="darkModeLabel">Dark</span>
+              </button>
             </li>
           </ul>
         </div>
@@ -1134,6 +1315,41 @@
     </div>
 
     <script>
+      (function () {
+        const storageKey = "ethan_portfolio_theme";
+        const toggleBtn = document.getElementById("darkModeToggle");
+        const iconEl = document.getElementById("darkModeIcon");
+        const labelEl = document.getElementById("darkModeLabel");
+
+        function applyTheme(isDark) {
+          document.body.classList.toggle("dark-mode", isDark);
+          if (iconEl) {
+            iconEl.className = isDark
+              ? "fa-regular fa-sun"
+              : "fa-regular fa-moon";
+          }
+          if (labelEl) {
+            labelEl.textContent = isDark ? "Light" : "Dark";
+          }
+        }
+
+        const savedTheme = localStorage.getItem(storageKey);
+        const prefersDark =
+          window.matchMedia &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const initialDark = savedTheme ? savedTheme === "dark" : prefersDark;
+
+        applyTheme(initialDark);
+
+        if (toggleBtn) {
+          toggleBtn.addEventListener("click", function () {
+            const nextDark = !document.body.classList.contains("dark-mode");
+            applyTheme(nextDark);
+            localStorage.setItem(storageKey, nextDark ? "dark" : "light");
+          });
+        }
+      })();
+
       function showFallbackBanner(imgElement, iconClass, projectName) {
         const parent = imgElement.parentElement;
         if (!parent || parent.querySelector(".project-fallback-banner")) return;
@@ -1271,3 +1487,4 @@
     <script src="assets/js/johndoe.js"></script>
   </body>
 </html>
+```[cite: 1]
