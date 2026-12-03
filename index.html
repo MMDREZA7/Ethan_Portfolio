@@ -9,14 +9,65 @@
     <title>Ethan | Front-end Developer</title>
     <meta
       name="description"
-      content="Ethan's personal portfolio. Web developer, designer, and creative thinker."
+      content="Ethan's personal portfolio. Front-end developer, web and mobile app designer, and graphic designer building modern interfaces with React, Vue, and Flutter."
     />
     <meta
       name="keywords"
-      content="Ethan, ethan, ETHAN, ETHAN7, ethan7, Frontend Developer, Front-end Developer, frontend developer, front-end developer, Portfolio, Web Developer, GitHub, Full Stack, MMDREZA7"
+      content="Ethan, Mohammadreza Heydari, MMDREZA7, Front-end Developer, Frontend Developer, Web Developer, Flutter Developer, React Developer, Portfolio"
     />
-    <meta name="author" content="Ethan" />
-    <meta name="author" content="Devcrud" />
+    <meta name="author" content="Mohammadreza Heydari (Ethan)" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Favicon / Tab Logo -->
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/imgs/Ethan_Logo_white.png"
+    />
+    <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
+    <link rel="apple-touch-icon" href="./assets/imgs/Ethan_Logo_white.png" />
+
+    <!-- Canonical & Open Graph (Social / SEO) -->
+    <link rel="canonical" href="https://mmdreza7.github.io/Ethan_Portfolio/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ethan Portfolio" />
+    <meta property="og:title" content="Ethan | Front-end Developer" />
+    <meta
+      property="og:description"
+      content="Personal portfolio of Mohammadreza Heydari (Ethan) — Front-end Developer, UI/UX & Graphic Designer."
+    />
+    <meta
+      property="og:url"
+      content="https://mmdreza7.github.io/Ethan_Portfolio/"
+    />
+    <meta property="og:image" content="assets/imgs/ethan-profile.jpg" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Ethan | Front-end Developer" />
+    <meta
+      name="twitter:description"
+      content="Personal portfolio of Mohammadreza Heydari (Ethan) — Front-end Developer, UI/UX & Graphic Designer."
+    />
+    <meta name="twitter:image" content="assets/imgs/ethan-profile.jpg" />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Mohammadreza Heydari",
+        "alternateName": ["Ethan", "MMDREZA7"],
+        "jobTitle": "Front-end Developer",
+        "email": "mailto:mheidari831003@gmail.com",
+        "url": "https://mmdreza7.github.io/Ethan_Portfolio/",
+        "sameAs": [
+          "https://github.com/MMDREZA7",
+          "https://www.instagram.com/m_m_d_r_e_z_a"
+        ]
+      }
+    </script>
 
     <!-- =====================================================================
          CENTRAL FONT CONFIGURATION (Edit font file URLs / names in ONE place)
@@ -677,17 +728,17 @@
       <div class="container">
         <ul class="social-icons pt-3">
           <li class="social-item">
-            <a class="social-link text-light" href="#"
+            <a class="social-link text-light" href="#" aria-label="Facebook"
               ><i class="ti-facebook" aria-hidden="true"></i
             ></a>
           </li>
           <li class="social-item">
-            <a class="social-link text-light" href="#"
+            <a class="social-link text-light" href="#" aria-label="Twitter"
               ><i class="ti-twitter" aria-hidden="true"></i
             ></a>
           </li>
           <li class="social-item">
-            <a class="social-link text-light" href="#"
+            <a class="social-link text-light" href="#" aria-label="Google"
               ><i class="ti-google" aria-hidden="true"></i
             ></a>
           </li>
@@ -695,11 +746,15 @@
             <a
               class="social-link text-light"
               href="https://www.instagram.com/m_m_d_r_e_z_a?"
+              aria-label="Instagram"
               ><i class="ti-instagram" aria-hidden="true"></i
             ></a>
           </li>
           <li class="social-item">
-            <a class="social-link text-light" href="https://github.com/MMDREZA7"
+            <a
+              class="social-link text-light"
+              href="https://github.com/MMDREZA7"
+              aria-label="GitHub"
               ><i class="ti-github" aria-hidden="true"></i
             ></a>
           </li>
@@ -718,6 +773,7 @@
       class="navbar sticky-top navbar-expand-lg navbar-light bg-white"
       data-spy="affix"
       data-offset-top="510"
+      aria-label="Primary Navigation"
     >
       <div class="container">
         <button
@@ -839,10 +895,6 @@
               <span data-i18n="info_email_label">Email</span> :
               mheidari831003@gmail.com
             </li>
-            <!-- <li>
-              <span data-i18n="info_phone_label">Phone</span> :
-              <span dir="ltr">+ (98) 992-85-7419</span>
-            </li> -->
             <li>
               <span data-i18n="info_telegram_label">Telegram</span> : MR_H_DV
             </li>
@@ -855,11 +907,15 @@
               <a
                 class="social-link"
                 href="https://www.instagram.com/m_m_d_r_e_z_a?"
+                aria-label="Instagram"
                 ><i class="ti-instagram" aria-hidden="true"></i
               ></a>
             </li>
             <li class="social-item">
-              <a class="social-link" href="https://github.com/MMDREZA7"
+              <a
+                class="social-link"
+                href="https://github.com/MMDREZA7"
+                aria-label="GitHub"
                 ><i class="ti-github" aria-hidden="true"></i
               ></a>
             </li>
@@ -1104,41 +1160,6 @@
             </div>
           </div>
         </div>
-        
-          <div class="resume-pdf-header">
-            <h5>
-              <i class="fa-regular fa-file-pdf text-danger"></i>
-              <span data-i18n="pdf_viewer_title"
-                >Official Resume (PDF Preview)</span
-              >
-            </h5>
-            <div class="resume-pdf-actions">
-              <a
-                href="./assets/MyResume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-sm btn-outline-light"
-              >
-                <i class="ti-new-window pr-1"></i>
-                <span data-i18n="btn_fullscreen">Full Screen</span>
-              </a>
-              <a
-                href="./assets/MyResume.pdf"
-                download="Ethan-Resume.pdf"
-                class="btn btn-sm btn-danger"
-              >
-                <i class="ti-download pr-1"></i>
-                <span data-i18n="btn_download_pdf">Download PDF</span>
-              </a>
-            </div>
-          </div>
-          <iframe
-            src="./assets/MyResume.pdf#toolbar=0&navpanes=0&view=FitH"
-            title="Ethan Resume PDF"
-            class="resume-pdf-frame"
-            loading="lazy"
-          ></iframe>
-        </div> -->
       </div>
     </section>
 
@@ -1640,17 +1661,6 @@
               <h4 class="contact-title" data-i18n="contact_info_title">
                 Get in touch
               </h4>
-              <!-- <div class="row mb-2">
-                <div class="col-1 pt-1 mr-1">
-                  <i class="ti-mobile icon-md"></i>
-                </div>
-                <div class="col-10">
-                  <h6 class="d-inline">
-                    <span data-i18n="contact_phone_label">Phone :</span> <br />
-                    <span class="text-muted" dir="ltr">+ (98) 992-85-7419</span>
-                  </h6>
-                </div>
-              </div> -->
               <div class="row mb-2">
                 <div class="col-1 pt-1 mr-1">
                   <i class="ti-envelope icon-md"></i>
@@ -1687,6 +1697,8 @@
       const translations = {
         en: {
           page_title: "Ethan | Front-end Developer",
+          meta_description:
+            "Ethan's personal portfolio. Front-end developer, web and mobile app designer, and graphic designer building modern interfaces with React, Vue, and Flutter.",
           hero_subtitle: "Hello, I am",
           hero_title: "ETHAN",
           hero_role: "Front end Designer | Developer | Graphist",
@@ -1815,7 +1827,9 @@
           lang_toggle_text: "FA",
         },
         fa: {
-          page_title: "ایتان توسعه‌دهنده فرانت‌اند",
+          page_title: "ایتان | توسعه‌دهنده فرانت‌اند",
+          meta_description:
+            "نمونه کارهای محمدرضا حیدری (ایتان) — توسعه‌دهنده فرانت‌اند، طراح وب و اپلیکیشن موبایل و طراح گرافیک با React، Vue و Flutter.",
           hero_subtitle: "سلام، من",
           hero_title: "ایتان",
           hero_role: "طراح و توسعه‌دهنده فرانت‌اند | گرافیست",
@@ -2008,6 +2022,21 @@
         document.documentElement.lang = currentLang;
         document.documentElement.dir = currentLang === "fa" ? "rtl" : "ltr";
         document.title = dict.page_title;
+
+        const metaDesc = document.querySelector('meta[name="description"]');
+        const ogTitle = document.querySelector('meta[property="og:title"]');
+        const ogDesc = document.querySelector(
+          'meta[property="og:description"]',
+        );
+        if (metaDesc && dict.meta_description) {
+          metaDesc.setAttribute("content", dict.meta_description);
+        }
+        if (ogTitle) {
+          ogTitle.setAttribute("content", dict.page_title);
+        }
+        if (ogDesc && dict.meta_description) {
+          ogDesc.setAttribute("content", dict.meta_description);
+        }
 
         document.querySelectorAll("[data-i18n]").forEach((el) => {
           const key = el.getAttribute("data-i18n");
