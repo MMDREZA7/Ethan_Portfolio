@@ -14,51 +14,28 @@
 
 // smooth scroll
 $(document).ready(function () {
-  $(".navbar .nav-link").on("click", function (event) {
-    if (this.hash !== "") {
+  $(".navbar .nav-link, a[href^='#']").on("click", function (event) {
+    if (this.hash !== "" && $(this.hash).length) {
       event.preventDefault();
 
       var hash = this.hash;
+      var targetOffset = Math.max(0, $(hash).offset().top - 64);
 
       $("html, body").animate(
         {
-          scrollTop: $(hash).offset().top,
+          scrollTop: targetOffset,
         },
         700,
         function () {
-          window.location.hash = hash;
+          if (history.replaceState) {
+            history.replaceState(null, null, hash);
+          } else {
+            window.location.hash = hash;
+          }
         }
       );
     }
   });
-});
-
-// protfolio filters
-$(window).on("load", function () {
-  var t = $(".portfolio-container");
-  t.isotope({
-    filter: ".new",
-    animationOptions: {
-      duration: 750,
-      easing: "linear",
-      queue: !1,
-    },
-  }),
-    $(".filters a").click(function () {
-      $(".filters .active").removeClass("active"), $(this).addClass("active");
-      var i = $(this).attr("data-filter");
-      return (
-        t.isotope({
-          filter: i,
-          animationOptions: {
-            duration: 750,
-            easing: "linear",
-            queue: !1,
-          },
-        }),
-        !1
-      );
-    });
 });
 
 // google maps
